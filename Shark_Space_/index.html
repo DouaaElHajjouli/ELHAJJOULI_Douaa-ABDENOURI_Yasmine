@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sketch</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+      /* Start overlay styles */
+      #gameStartOverlay { position: fixed; inset: 0; display:flex; align-items:center; justify-content:center; background: linear-gradient(rgba(0,10,20,0.65), rgba(0,10,20,0.85)); z-index:9999; }
+      #gameStartCard { width: 90%; max-width:1100px; display:flex; gap:24px; align-items:center; padding:22px; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.6); background: linear-gradient(180deg, rgba(2,30,45,0.95), rgba(0,18,28,0.95)); color: #e6fbff }
+      #gameThumb { flex:1 1 60%; background: linear-gradient(180deg,#003b4d,#00263b); height:320px; border-radius:8px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+      #gameThumb img{ max-width:100%; max-height:100%; object-fit:cover }
+      #gameInfo { flex:1 1 40%; display:flex; flex-direction:column; gap:12px }
+      #gameInfo h1{ margin:0; font-family: 'Montserrat','Segoe UI',Arial,sans-serif; font-size:46px; letter-spacing:1px }
+      #gameInfo p{ margin:0; color:#cfeefc }
+      .controlsBox{ background: rgba(1,27,34,0.55); padding:10px 12px; border-radius:8px; font-size:15px }
+      #startBtn{ margin-top:8px; background:#ff9158; color:#04121a; border:none; padding:14px 18px; font-size:18px; border-radius:10px; cursor:pointer }
+    </style>
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <script src="snapperControls.js"></script>
+    <script src="snapper.js"></script>
+    <script src="venom.js"></script>
+    <script src="gameOverUI.js"></script>
+    <script src="boids.js"></script>
+    <script src="sketch.js"></script>
+  </head>
+  <body>
+    <!-- Overlay de démarrage affichée jusqu'au clic sur Start -->
+    <div id="gameStartOverlay">
+      <div id="gameStartCard">
+        <div id="gameThumb">
+          <!-- If you have a thumbnail image in assets, change src accordingly -->
+          <img src="assets/Shark.png" alt="Shark"/>
+        </div>
+        <div id="gameInfo">
+          <h1>Shark Escape</h1>
+          <p>Échappe au Snapper, protège le requin — survivez le plus longtemps possible.</p>
+
+          <div class="controlsBox">
+            <strong>Controls</strong>
+            <div>D : Toggle Debug</div>
+            <div>S : Spawn Snapper</div>
+            <div>V : Spawn Venom</div>
+          </div>
+
+          <div style="flex:1"></div>
+          <button id="startBtn" onclick="startGame()">Start Game</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Le canvas est géré par p5.js : aucune balise <canvas> requise ici -->
+  </body>
+</html>
